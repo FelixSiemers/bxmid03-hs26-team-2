@@ -141,9 +141,8 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 | 8 | `KI_USAGE.md` korrigieren («Grenzwerte selber ausgedacht» stimmt nicht mehr) und ergänzen | _Name_ | | ☐ |
 | 9 | Notebook selbst einmal in Colab laufen lassen und Ergebnis vergleichen | _Name_ | | ☐ |
 | 10 | Dateien v0.2 in unsere Kopie hochladen und Pull Request an das Team-Repo | _Name_ | | ☐ |
-| 10b | Norm-Bildschirmfotos (`BIM Tabellenwerte.pdf`) aus dem öffentlichen Repo entfernen (Urheberrecht, Hochschullizenz) | _Name_ | | ☐ |
-| 10c | GitHub-Kopie aufräumen: eine Ordnerstruktur wie Vorlage, keine Versionsordner, keine leeren Platzhalterdateien | _Name_ | | ☐ |
-| 10d | Gegenprobe IFC-Lite mit `BIMcollab_Example_ARC_mit_U.ifc` (erwartet 8 von 70) und `..._negativ.ifc` (erwartet 0 von 70), Berichte in `results/` | _Name_ | | ☐ |
+| 10b | GitHub-Kopie aufräumen: eine Ordnerstruktur wie Vorlage, keine Versionsordner, keine leeren Platzhalterdateien | _Name_ | | ☐ |
+| 10c | Gegenprobe IFC-Lite mit `BIMcollab_Example_ARC_mit_U.ifc` (erwartet 8 von 70) und `..._negativ.ifc` (erwartet 0 von 70), Berichte in `results/` | _Name_ | | ☐ |
 | 11 | Ausblick: Dach, Boden, Fenster; BCF-Befund automatisch erzeugen | | | ☐ |
 
 ---
