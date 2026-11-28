@@ -1,7 +1,7 @@
 # Team 2 · U-Wert der Gebäudehülle
 
 BFH Minor BXMid03 «Data Management und BIM», HS 2026/27.
-**MVP v0.2** · Stand 03.11.2026 (v0.1 siehe unten)
+**MVP v0.2** · Stand 28.11.2026 (v0.1 siehe unten)
 
 ## Problem und Zielgruppe
 **Wer:** Informationsmanagement (BIM-Koordinator AN), zusammen mit der Bauphysik.
@@ -9,6 +9,7 @@ BFH Minor BXMid03 «Data Management und BIM», HS 2026/27.
 **Wann:** Nach dem Upload des IFC auf die CDE, Meilenstein Ende Phase 32, vor der Baueingabe.
 
 Heute kommt das IFC **ohne U-Werte**. Die Bauphysik fragt per Telefon oder Mail nach und rechnet von Hand in Excel (siehe Prozessmodell IST/SOLL in `workflow/`).
+**Im Projekt konkret:** Im Modell `BIMcollab_Example_ARC.ifc` sind 70 Wände als Aussenwand markiert, keine hat einen U-Wert. 37 davon sind verdächtig; 23 heissen im Modell sogar «Foundation» bzw. «Foundation beam», sind also Fundamente. Allein die 22 «Limestone 100»-Fundamente machen 9.3 kW von 18.9 kW Transmissionswärmeverlust der Aussenwände aus. Ohne Prüfung geht dieser Fehler direkt in Energienachweis und Heizlast.
 **Neu in v0.2:** Fehlt der U-Wert, berechnen wir ihn aus dem Wandaufbau der Bauphysik, schreiben ihn ins Modell und prüfen ihn mit IDS. So wird unser Soll-Prozess umgesetzt: **Bauphysik liefert Aufbau → U-Wert → Modell → IDS.**
 
 ## Input
@@ -55,7 +56,7 @@ BIMcollab_Example_ARC_mit_U.ifc laden: Analyze → Data validation → Run Valid
 ```
 
 ## Testfälle
-Gleiche Regel (IDS, Grenzwert 0.28), nur die Daten ändern sich. Lauf vom 03.11.2026 (IfcOpenShell 0.9.0, ifctester).
+Gleiche Regel (IDS, Grenzwert 0.28), nur die Daten ändern sich. Lauf vom 28.11.2026 (IfcOpenShell 0.9.0, ifctester).
 
 | Fall | Datei | Erwartet | Tatsächlich |
 |---|---|---|---|
