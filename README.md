@@ -42,7 +42,7 @@ Variante A (Colab):
 2. Oben auf «In Colab öffnen» klicken
 3. Menü «Laufzeit» → «Alle ausführen» (beim ersten Mal «Trotzdem ausführen» bestätigen)
 4. Modell und aufbau.csv werden automatisch von GitHub geladen
-5. Ergebnis unten in Abschnitt 11 ablesen; CSV und IDS werden heruntergeladen
+5. Ergebnis in Abschnitt 6 (pro Wand), 8 (IDS) und 9 (Negativfall) ablesen; Export der CSV in Abschnitt 11
 
 Variante B (lokal):
 1. Repository herunterladen und in den Ordner checks/ wechseln
@@ -92,7 +92,7 @@ Wandtyp «Timberframe internal wall - limestone», von innen nach aussen:
 | Rse (= Rsi) | | | 0.130 | DIN EN ISO 6946 |
 | **Summe** | | | **5.917** | |
 
-U = 1 / 5.917 = **0.169 W/(m²K)** ≤ 0.28 → bestanden. Das Notebook rechnet denselben Wert (Abschnitt 5b).
+U = 1 / 5.917 = **0.169 W/(m²K)** ≤ 0.28 → bestanden. Das Notebook rechnet denselben Wert (Abschnitt 5, «Handrechnung als Kontrolle»)..
 
 ### Bezug zu unserer Heizlast-Doku (DIN EN 12831)
 Mit den berechneten U-Werten rechnet das Notebook wie in unserer Projektarbeit Φ_T = A × (U + ΔU_TB) × f_x × Δθ für jede Aussenwand (ΔU_TB = 0.10, f_x = 1.0, Δθ = 32 K, A = Netto-Wandfläche aus dem Modell): **Φ_T der Aussenwände ≈ 18.9 kW** bei 743 m² Wandfläche. Davon fallen 9.3 kW auf die 22 verdächtigen «Limestone 100»-Wände: Ein falsches `IsExternal` verfälscht also auch die Heizlast.
@@ -100,8 +100,7 @@ Mit den berechneten U-Werten rechnet das Notebook wie in unserer Projektarbeit �
 ## Grenzen und offene Punkte
 - **Die Aufbautabelle ist ein Vorschlag.** Das Modell kennt nur Materialnamen und Gesamtdicke. Schichtdicken sind so angenommen, dass sie die Wanddicke ergeben; die Dämmstoffe sind als EPS bzw. Mineralwolle mit λD 0.035 angenommen. Mit einem besseren Dämmstoff (z.B. λ = 0.024 statt 0.036) ergäbe die Cavity wall U = 0.21 und würde bestehen.
 - **Luftschicht im Kavitätsmauerwerk:** gilt nach DIN EN ISO 6946, 6.9.2 Anmerkung, als ruhend (offene Stossfugen sind keine Lüftungsöffnungen).
-- **Holzständer** in den Dämmschichten (Timberframe, pl-iso-hsb) sind nicht gerechnet. Genauer wäre die inhomogene Schicht nach DIN EN ISO 6946, 6.7.2; der U-Wert der Timberframe-Wand ist dadurch etwas zu günstig.
-- U wird im Ergebnis zusätzlich auf zwei signifikante Stellen gerundet ausgegeben (Spalte `U_Angabe`, DIN EN ISO 6946, 6.5.2); der Grenzwert-Vergleich nutzt den ungerundeten Wert.
+- **Homogene Schichten (mit Absprache):** Alle Schichten werden als homogen gerechnet, Holzständer in den Dämmschichten (Timberframe, pl-iso-hsb) werden nicht berücksichtigt. Das Modell enthält ohnehin keine Ständeranteile. Eine genauere Berechnung wäre nach DIN EN ISO 6946, 6.7.2 (inhomogene Schicht) möglich, ist aber nicht Teil des MVP. Folge: Bei der Timberframe-Wand ist U etwas zu günstig.
 - **37 von 70 Aussenwänden sind verdächtig** (22 × «Limestone 100» mit 100 mm, 8 × «Timberframe *internal* wall», 5 × 50 mm «Facade plating», 2 × 100 mm Ziegel). Hier muss der Architekt `IsExternal` bzw. die Modellierung klären.
 - **Grenzwert 0.28** ist der Referenzwert des GEG für den Neubau-Nachweis, kein fester Höchstwert pro Bauteil. Alternativ wäre GEG Anlage 7 (Höchstwerte bei Änderung bestehender Gebäude) möglich.
 - Der U-Wert ohne Wärmebrücken wird geprüft; ΔU_TB (0.10) geht nur in die Heizlast ein.
