@@ -35,7 +35,7 @@
 | Grenzwert Aussenwand | U ≤ 0.28 W/(m²K) | GEG Anlage 1, Zeile 1.1 (Referenzgebäude Wohngebäude) |
 | Heizlast-Bezug | ΔU_TB = 0.10, f_x = 1.0, Δθ = 32 K | DIN EN 12831 NA, Tab. NA.2 und NA.26 (unsere Projektarbeit TH Lübeck 2025) |
 
-Alle Normwerte am 03.11.2026 in den Originalnormen nachgelesen (DIN EN ISO 6946:2018-03, DIN 4108-4:2020-11, DIN EN ISO 10456:2010-05; Zugang über die Zentrale Hochschulbibliothek Lübeck). Übersicht: `requirements/tabellen_und_rechnungen.md`.
+Alle Normwerte am 03.11.2026 in den Originalnormen nachgelesen (DIN EN ISO 6946:2018-03, DIN 4108-4:2020-11, DIN EN ISO 10456:2010-05; Zugang über die Zentrale Hochschulbibliothek Lübeck). Übersicht: `results/rechnungen_wandtypen.md`.
 GEG Anlage 1: <https://www.gesetze-im-internet.de/geg/anlage_1.html>
 
 ## MVP v0.1: U-Wert vorhanden (weiterhin gültig)
