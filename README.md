@@ -111,6 +111,25 @@ Mit den berechneten U-Werten rechnet das Notebook wie in unserer Projektarbeit �
 ## MVP v0.1 (Einstieg, weiterhin gültig)
 Prüfung «U-Wert vorhanden» mit IFC-Lite 5.3.1 im Browser an einer Testwand: `models/Team2_Wand_U_ok.ifc` (U = 0.15) → 1 passed, `models/Team2_Wand_ohne_U.ifc` (ohne U) → 1 failed, Regel `requirements/Team2_U-Wert.ids` bzw. `Team2_U-Wert.yaml`. Details in `results/README.md`.
 
+## Arbeitsplan bis Dezember
+
+Stand nach dem Zwischenpitch (17.11.2026). Seither erledigt: Repo bereinigt, Notebook mit Ausgaben (Lauf 28.11.2026, 0 / 8 / 0 von 70), Entscheid homogene Schichten (Absprache mit Dozent), Problem im Projektkontext konkretisiert.
+
+| Woche | Aufgabe | Wer | Ergebnis (prüfbar) |
+|---|---|---|---|
+| KW 49 (30.11. bis 06.12.) | `aufbau.csv` prüfen: jede Zeile Quelle kontrollieren, `Status` auf `geprüft` | | alle 23 Zeilen «geprüft» |
+| KW 49 | Dämmstoff «Insulation - plastic hard» festlegen (EPS, XPS oder PIR) und begründen | | Entscheid in `anforderung.md` |
+| KW 49 | Grenzwert klären: GEG Anlage 1 (Referenzwert) oder Anlage 7 (Höchstwert) | | Entscheid in `anforderung.md` |
+| KW 50 (07.12. bis 13.12.) | Notebook neu laufen lassen, falls sich Aufbau oder Grenzwert ändern | | `results/` aktuell, Lauf datiert |
+| KW 50 | Gegenprobe IFC-Lite mit `..._mit_U.ifc` (erwartet 8 von 70) und `..._negativ.ifc` (erwartet 0 von 70) | | Berichte in `results/` |
+| KW 50 | Befund an den Architekten: 37 verdächtige Aussenwände, davon 23 Fundamente, mit GlobalId | | Befundliste in `results/` |
+| KW 50 | Zweite Handrechnung (Cavity wall) im README ergänzen | | Tabelle im README |
+| KW 51 (14.12. bis 20.12.) | Poster erstellen | | `poster/` |
+| KW 51 | Schlusspitch auf 8 Minuten kürzen und einmal mit Stoppuhr proben | | Probe ≤ 8 min |
+| KW 51 | `KI_USAGE.md` und `PROJEKTSTAND.md` nachführen, Pull Request ans Team-Repo | | PR offen |
+
+**Ausserhalb des MVP (Ausblick):** Dach, Boden, Fenster; BCF-Befund automatisch erzeugen.
+
 ## Team
 Wer hat was beigetragen? (Commits zeigen es, hier kurz zusammenfassen)
 | Person | Beitrag |
