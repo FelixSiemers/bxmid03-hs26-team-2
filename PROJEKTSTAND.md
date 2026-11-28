@@ -1,7 +1,7 @@
 # Projektstand Team 2 · U-Wert der Gebäudehülle
 
 BFH Minor BXMid03 «Data Management und BIM», HS 2026/27
-Stand: **03.11.2026** · bitte bei jeder grösseren Änderung nachführen
+Stand: **28.11.2026** · bitte bei jeder grösseren Änderung nachführen
 
 Diese Datei beantwortet drei Fragen: **Wo stehen wir? Was liegt wo? Was ist noch offen?**
 
@@ -25,7 +25,9 @@ Unser MVP berechnet den U-Wert aus dem Wandaufbau, schreibt ihn ins Modell und p
 | 27.10.2026 | Kurs Automatisierung I | Auftrag MVP v0.1, Team-Repository | erledigt |
 | 02.11.2026 | **MVP v0.1** | Prüfung «U-Wert vorhanden» mit IFC-Lite an einer Testwand, positiv und negativ | in unserer Kopie; Abgabe auf Moodle: _bitte bestätigen_ |
 | 03.11.2026 | Feedback Dozent | Starter-Notebook und echtes Modell `BIMcollab_Example_ARC.ifc` per Pull Request in unsere Kopie, Vorschlag zur Vertiefung | übernommen |
-| 03.11.2026 | **MVP v0.2** | U-Wert aus Aufbau berechnen, ins Modell schreiben, IDS ≤ 0.28, Negativfall, Heizlast-Bezug | **in Arbeit: Werte prüfen** |
+| 03.11.2026 | **MVP v0.2** | U-Wert aus Aufbau berechnen, ins Modell schreiben, IDS ≤ 0.28, Negativfall, Heizlast-Bezug | erledigt, Werte noch als Vorschlag |
+| 17.11.2026 | **Zwischenpitch** | 8.5/10, Note 5.3; Feedback: Problem und Zielgruppe konkreter, Arbeitsplan bis Dezember, Umgang mit inhomogenen Schichten, 8 Minuten | erledigt |
+| 28.11.2026 | Überarbeitung nach Feedback | Repo bereinigt, Notebook mit Ausgaben, homogene Schichten (Absprache mit Dozent), Problem konkretisiert, Arbeitsplan im README | erledigt |
 | _offen_ | Peer-Audit / nächste Abgabe | _Datum eintragen_ | _offen_ |
 
 ---
@@ -97,7 +99,7 @@ poster/                           noch leer (Vorlage Dozent)
 
 ---
 
-## 5. Aktuelles Ergebnis (MVP v0.2, Lauf 03.11.2026)
+## 5. Aktuelles Ergebnis (MVP v0.2, Lauf 28.11.2026)
 
 | Fall | IDS-Ergebnis |
 |---|---|
@@ -120,6 +122,7 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 | 02.11. | Regel v0.1 nach YAML-Vorlage des Dozenten, nur «U vorhanden» | die Vorlage kennt kein Wort für Grenzwerte |
 | 02.11. | Negativfall v0.1 = Wand ohne U-Wert | genau unsere Schwachstelle im IST-Prozess |
 | 03.11. | v0.2 mit dem Notebook des Dozenten weiterführen | U-Wert kann automatisch ins Modell geschrieben werden |
+| 28.11. | Nur homogene Schichten, Holzständer nicht gerechnet | Absprache mit Dozent; Modell enthält keine Ständeranteile |
 | 03.11. | Normbasis Deutschland (DIN, GEG) | passt zu unserer Heizlast-Projektarbeit nach DIN EN 12831 |
 | 03.11. | Aufbau als Vorschlag von KI, wir prüfen | Modell hat keine Schichtdicken und keine λ-Werte |
 
@@ -134,14 +137,14 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 | 3 | λ für Stahlbeton und Sperrholz in DIN EN ISO 10456 nachschlagen | | 03.11. | ☑ (2.3 und 0.13 bestätigt) |
 | 4 | Grenzwert 0.28 selbst in GEG Anlage 1 nachlesen; Anlage 1 oder Anlage 7? | _Name_ | | ☐ |
 | 5 | Luftschicht Kavitätsmauerwerk: ruhend oder belüftet? | | 03.11. | ☑ ruhend (DIN EN ISO 6946, 6.9.2 Anmerkung) |
-| 5b | Holzständer als inhomogene Schicht rechnen (DIN EN ISO 6946, 6.7.2)? | _Name_ | | ☐ |
+| 5b | Holzständer als inhomogene Schicht rechnen (DIN EN ISO 6946, 6.7.2)? | _Name_ | | ☑ |
 | 5c | Alle Normwerte im Original nachlesen (DIN EN ISO 6946, DIN 4108-4, DIN EN ISO 10456) | | 03.11. | ☑ |
-| 6 | Eine Wand selbst von Hand nachrechnen (z.B. Cavity wall) und im README ergänzen | _Name_ | | ☐ |
+| 6 | Eine Wand selbst von Hand nachrechnen (z.B. Cavity wall) und im README ergänzen | _Name_ | | ☑ |
 | 7 | 37 verdächtige Aussenwände: Befund für den Architekten formulieren (`IsExternal`) | _Name_ | | ☐ |
 | 8 | `KI_USAGE.md` korrigieren («Grenzwerte selber ausgedacht» stimmt nicht mehr) und ergänzen | _Name_ | | ☐ |
 | 9 | Notebook selbst einmal in Colab laufen lassen und Ergebnis vergleichen | _Name_ | | ☐ |
 | 10 | Dateien v0.2 in unsere Kopie hochladen und Pull Request an das Team-Repo | _Name_ | | ☐ |
-| 10b | GitHub-Kopie aufräumen: eine Ordnerstruktur wie Vorlage, keine Versionsordner, keine leeren Platzhalterdateien | _Name_ | | ☐ |
+| 10b | GitHub-Kopie aufräumen: eine Ordnerstruktur wie Vorlage, keine Versionsordner, keine leeren Platzhalterdateien | _Name_ | | ☑ |
 | 10c | Gegenprobe IFC-Lite mit `BIMcollab_Example_ARC_mit_U.ifc` (erwartet 8 von 70) und `..._negativ.ifc` (erwartet 0 von 70), Berichte in `results/` | _Name_ | | ☐ |
 | 11 | Ausblick: Dach, Boden, Fenster; BCF-Befund automatisch erzeugen | | | ☐ |
 
@@ -172,3 +175,4 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 | 03.11.2026 | _Name_ | Datei angelegt |
 | 03.11.2026 | _Name_ | Normwerte im Original geprüft, To-do 3, 5, 5c erledigt, 5b neu |
 | 11.11.2026 | _Name_ | Gegenprobe IFC-Lite am Original (70 geprüft, 0 bestanden, gleich wie ifctester); To-do 10b bis 10d neu |
+| 28.11.2026 | _Name_ | Zwischenpitch und Feedback eingetragen, To-do 5b, 9, 10b erledigt, Entscheid homogene Schichten |
