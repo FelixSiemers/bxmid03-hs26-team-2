@@ -56,7 +56,7 @@ BIMcollab_Example_ARC_mit_U.ifc laden: Analyze → Data validation → Run Valid
 ```
 
 ## Testfälle
-Gleiche Regel (IDS, Grenzwert 0.28), nur die Daten ändern sich. Lauf vom 28.11.2026 (IfcOpenShell 0.9.0, ifctester).
+Gleiche Regel (IDS, Grenzwert 0.28), nur die Daten ändern sich. Lauf vom 28.11.2026 (IfcOpenShell 0.9.0.post1 (Colab)).
 
 | Fall | Datei | Erwartet | Tatsächlich |
 |---|---|---|---|
