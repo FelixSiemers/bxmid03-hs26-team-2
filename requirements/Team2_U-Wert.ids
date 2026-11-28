@@ -7,7 +7,7 @@
     <ids:date>2026-11-02</ids:date>
   </ids:info>
   <ids:specifications>
-    <ids:specification name="IfcWall ThermalTransmittance" ifcVersion="IFC4">
+    <ids:specification name="IfcWall ThermalTransmittance" ifcVersion=" IFC2X3 IFC4">
       <ids:applicability minOccurs="1" maxOccurs="unbounded">
         <ids:entity>
           <ids:name><ids:simpleValue>IFCWALL</ids:simpleValue></ids:name>
