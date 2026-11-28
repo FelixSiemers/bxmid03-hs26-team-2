@@ -19,7 +19,7 @@ Heute kommt das IFC **ohne U-Werte**. Die Bauphysik fragt per Telefon oder Mail 
 ## Verarbeitung
 - **Scope:** `IfcWall` mit `Pset_WallCommon.IsExternal = true` (70 Wände)
 - **Berechnung:** U = 1 / (Rsi + Σ d/λ + Rse) nach **DIN EN ISO 6946:2018-03** (Gleichungen 1, 3, 4), Rsi = 0.13, Rse = 0.04 m²K/W (Tabelle 7); ruhende Luftschicht 0.18 (Tabelle 8); hinterlüftete Fassaden: äussere Schichten weglassen, Rse = 0.13 (6.9.4)
-- **λ-Werte:** **DIN 4108-4:2020-11** (Tabellen 1 und 2), Dämmstoffe λB = λD × 1.03; Stahlbeton und Sperrholz aus **DIN EN ISO 10456:2010-05** Tabelle 3. Alle Normwerte im Original geprüft, Übersicht in `requirements/tabellen_und_rechnungen.md`, Rechenweg in `workflow/pruefablauf.md`
+- **λ-Werte:** **DIN 4108-4:2020-11** (Tabellen 1 und 2), Dämmstoffe λB = λD × 1.03; Stahlbeton und Sperrholz aus **DIN EN ISO 10456:2010-05** Tabelle 3. Alle Normwerte im Original geprüft, Übersicht in `results/rechnungen_wandtypen.md`, Rechenweg in `workflow/pruefablauf.md`
 - **Datenpfad:** U wird geschrieben nach `Pset_WallCommon.ThermalTransmittance`, Einheit W/(m²K), in eine **Kopie** des Modells
 - **Regel:** U vorhanden und **≤ 0.28 W/(m²K)** (GEG Anlage 1, Zeile 1.1, Referenzwert Aussenwand)
 - **Zusätzlich:** Hinweis bei verdächtigen Aussenwänden («internal» im Typnamen oder unter 15 cm dick) und Plausibilität Schichtdicken gegen Wanddicke im Modell
