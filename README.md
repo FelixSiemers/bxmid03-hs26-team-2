@@ -30,6 +30,7 @@ Heute kommt das IFC **ohne U-Werte**. Die Bauphysik fragt per Telefon oder Mail 
 - `results/u_wert_aussenwaende_negativfall.csv`: dasselbe für den Negativfall
 - `requirements/Team2_U-Wert_Aussenwand.ids`: die Prüfregel, auch in IFC-Lite ladbar
 - lokal (nicht im Repository, je ca. 18 MB): `BIMcollab_Example_ARC_mit_U.ifc` und `..._negativ.ifc`
+- `results/befund_isexternal.csv`: Befund an den Architekten, 38 verdächtige Aussenwände mit GlobalId (23 Fundamente, 8 «internal», 7 zu dünn)
 
 ## Setup
 - **Variante A (empfohlen): Google Colab im Browser**, nichts installieren, Google-Konto nötig
