@@ -1,6 +1,6 @@
 # Rechnungen U-Wert für alle Wandtypen
 
-Modell `models/BIMcollab_Example_ARC.ifc` (identisch mit `02_BIMcollab_Example_ARC_4.ifc`), Aufbau `checks/aufbau.csv`, Stand 03.11.2026.
+Modell `models/BIMcollab_Example_ARC.ifc` (Original von unserem Dozenten`), Aufbau `checks/aufbau.csv`, Stand 03.11.2026.
 Diese Datei wurde aus `aufbau.csv` erzeugt und stimmt mit dem Notebook überein.
 
 **Rechenweg** nach DIN EN ISO 6946:2018-03:
@@ -172,6 +172,6 @@ U = 1 / 3.139 = **0.319 W/(m²K)**, gerundet **0.32** → > 0.28 → **durchgefa
 
 ## Hinweise
 
-- Die Schichtdicken sind angenommen (Summe = Wanddicke im Modell), die Dämmstoffe als EPS bzw. Mineralwolle mit λD 0.035. Siehe `requirements/tabellen_und_rechnungen.md`, Abschnitt C.
-- Holzständer in den Dämmschichten sind nicht gerechnet (inhomogene Schicht nach DIN EN ISO 6946, 6.7.2). Die U-Werte von Timberframe und pl-iso-hsb sind dadurch etwas zu günstig.
+- Die Schichtdicken sind angenommen (Summe = Wanddicke im Modell), die Dämmstoffe als EPS bzw. Mineralwolle mit λD 0.035. Siehe `requirements/anforderung.md`, Normen und Quellen.`
+- Homogene Schichten (Absprache mit Dozent): Holzständer sind nicht gerechnet. Bei Timberframe ist U dadurch etwas zu günstig; bei pl-iso-hsb, wo das Ständerfeld als Luftschicht gerechnet ist, eher zu ungünstig.
 - Der Vergleich mit dem Grenzwert nutzt den ungerundeten U-Wert.
