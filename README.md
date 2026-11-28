@@ -134,7 +134,7 @@ Stand nach dem Zwischenpitch (17.11.2026). Seither erledigt: Repo bereinigt, Not
 Wer hat was beigetragen? (Commits zeigen es, hier kurz zusammenfassen)
 | Person | Beitrag |
 |---|---|
-| Felix | zusammen gearbeitet|
-| Lilly| zusammen gearbeitet |
+| Felix | Notebook, IDS, Gegenprobe IFC-Lite|
+| Lilly| aufbau.csv, Normwerte, Prozessmodell, Pitch |
 
 Beim Erstellen hat uns KI geholfen, siehe `KI_USAGE.md`.
