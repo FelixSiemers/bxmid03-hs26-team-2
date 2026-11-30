@@ -32,7 +32,7 @@ Heute kommt das IFC **ohne U-Werte**. Die Bauphysik fragt per Telefon oder Mail 
 - `results/u_wert_aussenwaende_negativfall.csv`: dasselbe für den Negativfall
 - `requirements/Team2_U-Wert_Aussenwand.ids`: die Prüfregel, auch in IFC-Lite ladbar
 - lokal (nicht im Repository, je ca. 18 MB): `BIMcollab_Example_ARC_mit_U.ifc` und `..._negativ.ifc`
-- `results/befund_isexternal.csv`: Befund an den Architekten, 38 verdächtige Aussenwände mit GlobalId (23 Fundamente, 8 «internal», 7 zu dünn)
+- `results/befund_isexternal.csv`: Befund an den Architekten, 37 verdächtige Aussenwände mit GlobalId (23 Fundamente, 8 «internal», 7 zu dünn)
 
 ## Setup
 - **Variante A (empfohlen): Google Colab im Browser**, nichts installieren, Google-Konto nötig
@@ -76,7 +76,7 @@ Ergebnis pro Wandtyp (positiver Fall):
 | Cavity wall masonry-limestone | 26 | 0.298 | durchgefallen |
 | Exterior wall, masonry + insulation 240mm | 2 | 0.308 | durchgefallen |
 | pl-iso-hsb 10-38-140-12 200 | 4 | 0.655 | durchgefallen |
-| Facade plating | 5 | 1.226 | durchgefallen |
+| Facade plating | 5 | 1.226 | nicht gerechnet |
 | Reinforced concrete (LB) | 1 | 3.022 | durchgefallen |
 | Stone - brick | 2 | 3.408 | durchgefallen |
 | Limestone 100 | 22 | 3.690 | durchgefallen |
