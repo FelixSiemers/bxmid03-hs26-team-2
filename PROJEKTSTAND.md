@@ -132,16 +132,16 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 
 | # | Aufgabe | Wer | Bis | Erledigt |
 |---|---|---|---|---|
-| 1 | `aufbau.csv` prüfen: Quellen öffnen, Werte kontrollieren, `Status` auf `geprüft` | _Name_ | _Datum_ | ☐ |
+| 1 | `aufbau.csv` prüfen: Quellen öffnen, Werte kontrollieren, `Status` auf `geprüft` | _Lilly_ | 30.11 | ☑ |
 | 2 | Klären: Welcher Dämmstoff ist «Insulation - plastic hard» (EPS, XPS, PIR)? | _Name_ | | ☐ |
 | 3 | λ für Stahlbeton und Sperrholz in DIN EN ISO 10456 nachschlagen |_Lilly_ | 03.11. | ☑ (2.3 und 0.13 bestätigt) |
-| 4 | Grenzwert 0.28 selbst in GEG Anlage 1 nachlesen; Anlage 1 oder Anlage 7? | _Name_ | | ☐ |
+| 4 | Grenzwert 0.28 selbst in GEG Anlage 1 nachlesen; Anlage 1 oder Anlage 7? | _Felix_ | 30.11.2026| ☑ |
 | 5 | Luftschicht Kavitätsmauerwerk: ruhend oder belüftet? | | 03.11. | ☑ ruhend (DIN EN ISO 6946, 6.9.2 Anmerkung) |
 | 5b | Holzständer als inhomogene Schicht rechnen (DIN EN ISO 6946, 6.7.2)? Entscheid: nein, homogene Schichten (Absprache mit Dozent) | _Lilly_ |28.11.26 | ☑ |
 | 5c | Alle Normwerte im Original nachlesen (DIN EN ISO 6946, DIN 4108-4, DIN EN ISO 10456) |_Lilly_ | 03.11. | ☑ |
 | 6 | Eine Wand selbst von Hand nachrechnen (z.B. Cavity wall) und im README ergänzen | _Lilly_ | 28.11.26| ☑ |
 | 7 | 38 verdächtige Aussenwände: Befund für den Architekten formulieren (`IsExternal`) | _Lilly_ | 28.11.26| ☑ |
-| 8 | `KI_USAGE.md` korrigieren («Grenzwerte selber ausgedacht» stimmt nicht mehr) und ergänzen | _Name_ | | ☐ |
+| 8 | `KI_USAGE.md` korrigieren («Grenzwerte selber ausgedacht» stimmt nicht mehr) und ergänzen | _Felix_ | | ☑ |
 | 9 | Notebook selbst einmal in Colab laufen lassen und Ergebnis vergleichen | _Lilly_ | | ☑ |
 | 10 | Dateien v0.2 in unsere Kopie hochladen und Pull Request an das Team-Repo | _Name_ | | ☐ |
 | 10b | GitHub-Kopie aufräumen: eine Ordnerstruktur wie Vorlage, keine Versionsordner, keine leeren Platzhalterdateien | _Lilly_ | 28.11.26| ☑ |
