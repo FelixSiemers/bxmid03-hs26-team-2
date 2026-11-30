@@ -14,7 +14,7 @@ Heute kommt das IFC **ohne U-Werte**. Die Bauphysik fragt per Telefon oder Mail 
 
 ## Input
 - **IFC-Modell:** `models/BIMcollab_Example_ARC.ifc`, IFC2X3, Längen in mm, BIMcollab-Beispielmodell (Architektur), bereitgestellt von unserem Dozenten (siehe `models/README.md`). 171 Wände, davon 70 mit `IsExternal = TRUE`, keine mit U-Wert.
-- **Wandaufbau:** `checks/aufbau.csv`, eine Zeile pro Schicht mit Dicke d, λ bzw. R und Quelle. **Status: Vorschlag, von uns noch zu prüfen.**
+- **Wandaufbau:** `checks/aufbau.csv`, eine Zeile pro Schicht mit Dicke d, λ bzw. R und Quelle. **Status: alle Zeilen von uns geprüft.**
 - **Regel/Anforderung:** `requirements/anforderung.md`, IDS `requirements/Team2_U-Wert_Aussenwand.ids` (wird vom Notebook erzeugt).
 
 ## Verarbeitung
@@ -68,6 +68,7 @@ Gleiche Regel (IDS, Grenzwert 0.28), nur die Daten ändern sich. Lauf vom 28.11.
 | negativ | gleiche Kopie, Timberframe mit 40 mm statt 140 mm Mineralwolle, U = 0.319 | Timberframe durchgefallen | 0 von 70 bestanden |
 
 Ergebnis pro Wandtyp (positiver Fall):
+*facade plating nicht gerechnet (seperates Fassadenelement)
 
 | Wandtyp | Anzahl | U [W/(m²K)] | Ergebnis |
 |---|---|---|---|
@@ -88,22 +89,21 @@ Wandtyp «Timberframe internal wall - limestone», von innen nach aussen:
 | Schicht | d [m] | λ [W/(m·K)] | R [m²K/W] | Quelle |
 |---|---|---|---|---|
 | Rsi | | | 0.130 | DIN EN ISO 6946 |
-| Kalksandstein 1800 kg/m³ | 0.100 | 0.99 | 0.101 | DIN 4108-4 Tab. 1 Z. 4.2 |
+| Kalkstein, weich, 1800 kg/m³ | 0.100 | 1.1 | 0.091 |DIN EN ISO 10456 Tab. 3 |
 | EPS, λD 0.035 | 0.060 | 0.036 | 1.667 | DIN 4108-4 Tab. 2 Z. 5.2 |
 | Folie | 0 | | 0.000 | vernachlässigt |
 | Mineralwolle, λD 0.035 | 0.140 | 0.036 | 3.889 | DIN 4108-4 Tab. 2 Z. 5.1 |
 | Hinterlüftung + Holzschalung | | | nicht gerechnet | DIN EN ISO 6946, stark belüftet |
 | Rse (= Rsi) | | | 0.130 | DIN EN ISO 6946 |
-| **Summe** | | | **5.917** | |
+| **Summe** | | | **5.907** | |
 
-U = 1 / 5.917 = **0.169 W/(m²K)** ≤ 0.28 → bestanden. Das Notebook rechnet denselben Wert (Abschnitt 5, «Handrechnung als Kontrolle»)..
+U = 1 / 5.907 = **0.169 W/(m²K)** ≤ 0.28 → bestanden. Das Notebook rechnet denselben Wert (Abschnitt 5, «Handrechnung als Kontrolle»)..
 
 ### Bezug zu unserer Heizlast-Doku (DIN EN 12831)
 Mit den berechneten U-Werten rechnet das Notebook wie in unserer Projektarbeit Φ_T = A × (U + ΔU_TB) × f_x × Δθ für jede Aussenwand (ΔU_TB = 0.10, f_x = 1.0, Δθ = 32 K, A = Netto-Wandfläche aus dem Modell): **Φ_T der Aussenwände ≈ 18.9 kW** bei 743 m² Wandfläche. Davon fallen 9.3 kW auf die 22 verdächtigen «Limestone 100»-Wände: Ein falsches `IsExternal` verfälscht also auch die Heizlast.
 
 ## Grenzen und offene Punkte
 - **Schichtdicken und Reihenfolge sind Annahmen.** Im IFC hängen die Materialien als `IfcMaterialList` an der Wand, also ohne Dicken. Die Reihenfolge in `aufbau.csv` entspricht der Reihenfolge dieser Materialliste; IFC legt aber nicht fest, dass diese der Schichtfolge entspricht. Bei 6 Cavity walls und 2 pl-iso-hsb ist die Liste umgekehrt, was den U-Wert nicht ändert (keine stark belüftete Schicht). Die Schichtdicken sind so angenommen, dass sie die Wanddicke im Modell ergeben. Die Dämmstoffe sind als EPS bzw. Mineralwolle mit λD 0.035 angenommen. Mit einem besseren Dämmstoff (z.B. λ = 0.024 statt 0.036) ergäbe die Cavity wall U = 0.21 und würde bestehen.
-- **Die Aufbautabelle ist ein Vorschlag.** Das Modell kennt nur Materialnamen und Gesamtdicke. Schichtdicken sind so angenommen, dass sie die Wanddicke ergeben; die Dämmstoffe sind als EPS bzw. Mineralwolle mit λD 0.035 angenommen. Mit einem besseren Dämmstoff (z.B. λ = 0.024 statt 0.036) ergäbe die Cavity wall U = 0.21 und würde bestehen.
 - **Luftschicht im Kavitätsmauerwerk:** gilt nach DIN EN ISO 6946, 6.9.2 Anmerkung, als ruhend (offene Stossfugen sind keine Lüftungsöffnungen).
 - **Homogene Schichten (mit Absprache):** Alle Schichten werden als homogen gerechnet, Holzständer in den Dämmschichten (Timberframe, pl-iso-hsb) werden nicht berücksichtigt. Das Modell enthält ohnehin keine Ständeranteile. Eine genauere Berechnung wäre nach DIN EN ISO 6946, 6.7.2 (inhomogene Schicht) möglich, ist aber nicht Teil des MVP. Folge: Bei der Timberframe-Wand ist U etwas zu günstig.
 - **37 von 70 Aussenwänden sind verdächtig** (22 × «Limestone 100» mit 100 mm, 8 × «Timberframe *internal* wall», 5 × 50 mm «Facade plating», 2 × 100 mm Ziegel). Hier muss der Architekt `IsExternal` bzw. die Modellierung klären.
