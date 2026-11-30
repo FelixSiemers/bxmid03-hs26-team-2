@@ -1,7 +1,7 @@
 # Projektstand Team 2 · U-Wert der Gebäudehülle
 
 BFH Minor BXMid03 «Data Management und BIM», HS 2026/27
-Stand: **28.11.2026** · bitte bei jeder grösseren Änderung nachführen
+Stand: **30.11.2026** 
 
 Diese Datei beantwortet drei Fragen: **Wo stehen wir? Was liegt wo? Was ist noch offen?**
 
@@ -26,8 +26,10 @@ Unser MVP berechnet den U-Wert aus dem Wandaufbau, schreibt ihn ins Modell und p
 | 02.11.2026 | **MVP v0.1** | Prüfung «U-Wert vorhanden» mit IFC-Lite an einer Testwand, positiv und negativ | in unserer Kopie; Abgabe auf Moodle: _bitte bestätigen_ |
 | 03.11.2026 | Feedback Dozent | Starter-Notebook und echtes Modell `BIMcollab_Example_ARC.ifc` per Pull Request in unsere Kopie, Vorschlag zur Vertiefung | übernommen |
 | 03.11.2026 | **MVP v0.2** | U-Wert aus Aufbau berechnen, ins Modell schreiben, IDS ≤ 0.28, Negativfall, Heizlast-Bezug | erledigt, Werte noch als Vorschlag |
+| 03.11.2026 | **MVP v0.2** | U-Wert aus Aufbau berechnen, ins Modell schreiben, IDS ≤ 0.28, Negativfall, Heizlast-Bezug | erledigt, `aufbau.csv` am 30.11. geprüft |
 | 17.11.2026 | **Zwischenpitch** | 8.5/10, Note 5.3; Feedback: Problem und Zielgruppe konkreter, Arbeitsplan bis Dezember, Umgang mit inhomogenen Schichten, 8 Minuten | erledigt |
 | 28.11.2026 | Überarbeitung nach Feedback | Repo bereinigt, Notebook mit Ausgaben, homogene Schichten (Absprache mit Dozent), Problem konkretisiert, Arbeitsplan im README | erledigt |
+| 30.11.2026 | Prüfung `aufbau.csv` | alle Zeilen geprüft; Kalkstein statt Kalksandstein; Facade plating wird nicht gerechnet; Grenzwert nach GModG bestätigt | erledigt, Notebook-Lauf offen |
 | _offen_ | Peer-Audit / nächste Abgabe | _Datum eintragen_ | _offen_ |
 
 ---
@@ -99,7 +101,7 @@ poster/                           noch leer (Vorlage Dozent)
 
 ---
 
-## 5. Aktuelles Ergebnis (MVP v0.2, Lauf 28.11.2026)
+## 5. Aktuelles Ergebnis (MVP v0.2, Lauf 28.11.2026, veraltet)
 
 | Fall | IDS-Ergebnis |
 |---|---|
@@ -107,10 +109,10 @@ poster/                           noch leer (Vorlage Dozent)
 | positiv: U aus `aufbau.csv` | 8 von 70 bestanden (Timberframe, U = 0.169) |
 | negativ: Timberframe mit 40 mm statt 140 mm Mineralwolle | 0 von 70 bestanden (U = 0.319) |
 
-Grenzwert: U ≤ 0.28 W/(m²K), GEG Anlage 1 Zeile 1.1. Berechnung nach DIN EN ISO 6946, λ nach DIN 4108-4:2020-11.
+Grenzwert: U ≤ 0.28 W/(m²K), GModG Anlage 1 Nr. 1.1 (Referenzgebäude Wohngebäude, zu § 15 Abs. 1). Berechnung nach DIN EN ISO 6946, λ nach DIN 4108-4:2020-11 und DIN EN ISO 10456:2010-05.
 Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Aussenwände ca. 18.9 kW.
 
-**Achtung:** Diese Zahlen beruhen auf dem **Vorschlag** in `aufbau.csv`. Ändern wir den Aufbau, ändert sich das Ergebnis.
+**Achtung:** Diese Zahlen stammen aus dem Lauf vom 28.11. Seither wurde `aufbau.csv` geändert (Kalkstein λ = 1.1, Facade plating nicht gerechnet). Die Zahlen gelten erst wieder nach dem nächsten Notebook-Lauf.
 
 ---
 
@@ -123,8 +125,13 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 | 02.11. | Negativfall v0.1 = Wand ohne U-Wert | genau unsere Schwachstelle im IST-Prozess |
 | 03.11. | v0.2 mit dem Notebook des Dozenten weiterführen | U-Wert kann automatisch ins Modell geschrieben werden |
 | 28.11. | Nur homogene Schichten, Holzständer nicht gerechnet | Absprache mit Dozent; Modell enthält keine Ständeranteile |
-| 03.11. | Normbasis Deutschland (DIN, GEG) | passt zu unserer Heizlast-Projektarbeit nach DIN EN 12831 |
+| 03.11. | Normbasis Deutschland (DIN, GEG, heute GModG) | passt zu unserer Heizlast-Projektarbeit nach DIN EN 12831 |
 | 03.11. | Aufbau als Vorschlag von KI, wir prüfen | Modell hat keine Schichtdicken und keine λ-Werte |
+| 30.11. | «Limestone» = Kalkstein (Naturstein), weich, 1800 kg/m³, λ = 1.1 (DIN EN ISO 10456 Tab. 3) | Materialname im Modell; Kalkstein fehlt in DIN 4108-4 |
+| 30.11. | Wand und Fassade nur zusammen rechnen, wenn sie im Modell ein gemeinsamer Wandtyp sind; «Facade plating» wird nicht gerechnet | wir prüfen nur, was im Modell vorliegt |
+| 30.11. | Hinterlüftungen konservativ als stark belüftet | Öffnungsfläche steht nicht im Modell; ergibt den höheren U-Wert |
+| 30.11. | Grenzwert GModG Anlage 1 Nr. 1.1 (Referenzwert 0.28) | GEG wurde zum GModG; Wert nachgelesen |
+| 30.11. | Schichtreihenfolge = Reihenfolge der `IfcMaterialList` im IFC | Modell liefert keine Schichtdicken und keinen Schichtaufbau |
 
 ---
 
@@ -135,7 +142,7 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 | 1 | `aufbau.csv` prüfen: Quellen öffnen, Werte kontrollieren, `Status` auf `geprüft` | _Lilly_ | 30.11 | ☑ |
 | 2 | Klären: Welcher Dämmstoff ist «Insulation - plastic hard» (EPS, XPS, PIR)? | _Name_ | | ☐ |
 | 3 | λ für Stahlbeton und Sperrholz in DIN EN ISO 10456 nachschlagen |_Lilly_ | 03.11. | ☑ (2.3 und 0.13 bestätigt) |
-| 4 | Grenzwert 0.28 selbst in GEG Anlage 1 nachlesen; Anlage 1 oder Anlage 7? | _Felix_ | 30.11.2026| ☑ |
+| 4 | Grenzwert 0.28 selbst in GEG Anlage 1 nachlesen; Anlage 1 oder Anlage 7? | _Felix_ | 30.11.2026| ☑ GModG Anlage 1 Nr. 1.1 |
 | 5 | Luftschicht Kavitätsmauerwerk: ruhend oder belüftet? | | 03.11. | ☑ ruhend (DIN EN ISO 6946, 6.9.2 Anmerkung) |
 | 5b | Holzständer als inhomogene Schicht rechnen (DIN EN ISO 6946, 6.7.2)? Entscheid: nein, homogene Schichten (Absprache mit Dozent) | _Lilly_ |28.11.26 | ☑ |
 | 5c | Alle Normwerte im Original nachlesen (DIN EN ISO 6946, DIN 4108-4, DIN EN ISO 10456) |_Lilly_ | 03.11. | ☑ |
@@ -147,6 +154,10 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 | 10b | GitHub-Kopie aufräumen: eine Ordnerstruktur wie Vorlage, keine Versionsordner, keine leeren Platzhalterdateien | _Lilly_ | 28.11.26| ☑ |
 | 10c | Gegenprobe IFC-Lite mit `BIMcollab_Example_ARC_mit_U.ifc` (erwartet 8 von 70) und `..._negativ.ifc` (erwartet 0 von 70), Berichte in `results/` | _Name_ | | ☐ |
 | 11 | Ausblick: Dach, Boden, Fenster; BCF-Befund automatisch erzeugen | | | ☐ |
+| 12 | Notebook anpassen: «Facade plating» (Status «nicht gerechnet») überspringen, Handrechnung Abschnitt 5 auf Kalkstein | _Felix_ | | ☐ |
+| 13 | Notebook neu laufen lassen; README, `results/` und Abschnitt 5 dieser Datei nachführen | _Name_ | | ☐ |
+| 14 | `requirements/anforderung.md`: Grenzwert GModG Anlage 1 Nr. 1.1 eintragen | _Name_ | | ☐ |
+| 15 | `KI_USAGE.md`: KI-Hilfe vom 30.11. ergänzen (Prüfung aufbau.csv, IFC-Auswertung, README) | _Name_ | | ☐ |
 
 ---
 
@@ -176,3 +187,4 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 | 03.11.2026 | _Name_ | Normwerte im Original geprüft, To-do 3, 5, 5c erledigt, 5b neu |
 | 11.11.2026 | _Name_ | Gegenprobe IFC-Lite am Original (70 geprüft, 0 bestanden, gleich wie ifctester); To-do 10b bis 10d neu |
 | 28.11.2026 | _Name_ | Zwischenpitch und Feedback eingetragen, To-do 5b, 9, 10b erledigt, Entscheid homogene Schichten |
+| 30.11.2026 | Lilly | `aufbau.csv` geprüft (To-do 1), To-do 4 abgeschlossen (GModG), Entscheide vom 30.11. eingetragen, To-do 12 bis 15 neu |
