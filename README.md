@@ -121,7 +121,7 @@ Stand nach dem Zwischenpitch (17.11.2026). Seither erledigt: Repo bereinigt, Not
 
 | Woche | Aufgabe | Wer | Ergebnis (prüfbar) |
 |---|---|---|---|
-| KW 49 (30.11. bis 06.12.) | `aufbau.csv` prüfen: jede Zeile Quelle kontrollieren, `Status` auf `geprüft` | | alle 23 Zeilen «geprüft» |
+| KW 49 (30.11. bis 06.12.) | `aufbau.csv` prüfen: jede Zeile Quelle kontrollieren, `Status` auf `geprüft` |Felix und Lilly | alle 23 Zeilen «geprüft» |
 | KW 49 | Dämmstoff «Insulation - plastic hard» festlegen (EPS, XPS oder PIR) und begründen | | Entscheid in `anforderung.md` |
 | KW 49 | Grenzwert klären: GEG Anlage 1 (Referenzwert) oder Anlage 7 (Höchstwert) | | Entscheid in `anforderung.md` |
 | KW 50 (07.12. bis 13.12.) | Notebook neu laufen lassen, falls sich Aufbau oder Grenzwert ändern | | `results/` aktuell, Lauf datiert |
