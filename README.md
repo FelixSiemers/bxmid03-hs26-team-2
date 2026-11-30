@@ -24,7 +24,7 @@ Heute kommt das IFC **ohne U-Werte**. Die Bauphysik fragt per Telefon oder Mail 
 - **Luftschichten:** Die Öffnungsfläche steht nicht im Modell. Hinterlüftungen werden deshalb konservativ als stark belüftet angenommen (6.9.4), das ergibt den höheren U-Wert.
 - **λ-Werte:** **DIN 4108-4:2020-11** (Tabellen 1 und 2), Dämmstoffe λB = λD × 1.03; Stahlbeton, Sperrholz und Kalkstein (Naturstein, weich, 1800 kg/m³, λ = 1.1) aus **DIN EN ISO 10456:2010-05** Tabelle 3.
 - **Datenpfad:** U wird geschrieben nach `Pset_WallCommon.ThermalTransmittance`, Einheit W/(m²K), in eine **Kopie** des Modells
-- **Regel:** U vorhanden und **≤ 0.28 W/(m²K)** (GEG Anlage 1, Zeile 1.1, Referenzwert Aussenwand)
+- **Regel:** U vorhanden und **≤ 0.28 W/(m²K)** (GModG Anlage 1 Nr. 1.1, Referenzgebäude Wohngebäude, zu § 15 Abs. 1)
 - **Zusätzlich:** Hinweis bei verdächtigen Aussenwänden («internal» im Typnamen oder unter 15 cm dick) und Plausibilität Schichtdicken gegen Wanddicke im Modell
 
 ## Output
@@ -107,7 +107,7 @@ Mit den berechneten U-Werten rechnet das Notebook wie in unserer Projektarbeit �
 - **Luftschicht im Kavitätsmauerwerk:** gilt nach DIN EN ISO 6946, 6.9.2 Anmerkung, als ruhend (offene Stossfugen sind keine Lüftungsöffnungen).
 - **Homogene Schichten (mit Absprache):** Alle Schichten werden als homogen gerechnet, Holzständer in den Dämmschichten (Timberframe, pl-iso-hsb) werden nicht berücksichtigt. Das Modell enthält ohnehin keine Ständeranteile. Eine genauere Berechnung wäre nach DIN EN ISO 6946, 6.7.2 (inhomogene Schicht) möglich, ist aber nicht Teil des MVP. Folge: Bei der Timberframe-Wand ist U etwas zu günstig.
 - **37 von 70 Aussenwänden sind verdächtig** (22 × «Limestone 100» mit 100 mm, 8 × «Timberframe *internal* wall», 5 × 50 mm «Facade plating», 2 × 100 mm Ziegel). Hier muss der Architekt `IsExternal` bzw. die Modellierung klären.
-- **Grenzwert 0.28** ist der Referenzwert des GEG für den Neubau-Nachweis, kein fester Höchstwert pro Bauteil. Alternativ wäre GEG Anlage 7 (Höchstwerte bei Änderung bestehender Gebäude) möglich.
+- **Grenzwert 0.28** ist der Referenzwert des GModG für den Neubau-Nachweis, kein fester Höchstwert pro Bauteil. Alternativ wäre GEG Anlage 7 (Höchstwerte bei Änderung bestehender Gebäude) möglich.
 - Der U-Wert ohne Wärmebrücken wird geprüft; ΔU_TB (0.10) geht nur in die Heizlast ein.
 - Lokal getestet mit IfcOpenShell 0.9.0 und ifctester aus dem IfcOpenShell-Repository; in Colab läuft die im Notebook angegebene Version 0.9.0.post1.
 - Nur Wände; Dach, Boden, Fenster fehlen noch. BCF-Befund noch nicht automatisiert.
@@ -123,7 +123,7 @@ Stand nach dem Zwischenpitch (17.11.2026). Seither erledigt: Repo bereinigt, Not
 |---|---|---|---|
 | KW 49 (30.11. bis 06.12.) | `aufbau.csv` prüfen: jede Zeile Quelle kontrollieren, `Status` auf `geprüft` |Felix und Lilly | alle 23 Zeilen «geprüft» |
 | KW 49 | Dämmstoff «Insulation - plastic hard» festlegen (EPS, XPS oder PIR) und begründen | | Entscheid in `anforderung.md` |
-| KW 49 | Grenzwert klären: GEG Anlage 1 (Referenzwert) oder Anlage 7 (Höchstwert) | | Entscheid in `anforderung.md` |
+| KW 49 | Grenzwert klären: GEG Anlage 1 (Referenzwert) oder Anlage 7 (Höchstwert) | Felix | Entscheid in `anforderung.md` |
 | KW 50 (07.12. bis 13.12.) | Notebook neu laufen lassen, falls sich Aufbau oder Grenzwert ändern | | `results/` aktuell, Lauf datiert |
 | KW 50 | Gegenprobe IFC-Lite mit `..._mit_U.ifc` (erwartet 8 von 70) und `..._negativ.ifc` (erwartet 0 von 70) | | Berichte in `results/` |
 | KW 50 | Befund an den Architekten: 37 verdächtige Aussenwände, davon 23 Fundamente, mit GlobalId | | Befundliste in `results/` |
